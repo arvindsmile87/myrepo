@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="Member_One_Enrollment_End_to_End_Flow" name="MemberOne Enrollment Flow">
+    <mxGraphModel dx="1420" dy="1190" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="1190" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="intake" value="TPA → Flume&lt;br&gt;Source enrollment file → Patient / Coverage collection" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F2F4F6;strokeColor=#8B97A3;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="30" width="790" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Member One API&lt;br&gt;POST /fhir/member; tenant + enrollment tag" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="148" width="790" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="validate" value="API request gate and FHIR Validation Service&lt;br&gt;Validate Coupe API profiles" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F1FC;strokeColor=#4276AA;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="260" width="790" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" value="Enrollment validation and identity resolution&lt;br&gt;FHIR Proxy Patient search; Identity Manager" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="374" width="790" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="Coverage / plan processing&lt;br&gt;Mapping index, InsurancePlan, dates and references" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="496" width="790" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare" value="Prepare internal transaction Bundle&lt;br&gt;PERSIST profiles + POST / PUT" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="620" width="790" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" value="FHIR Proxy&lt;br&gt;Tenant and PERSIST validation" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F1FC;strokeColor=#4276AA;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="736" width="790" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="Tenant FHIR Store (reviewed HealthLake baseline)&lt;br&gt;Store response; proxy registers IDs best effort" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E7F4EB;strokeColor=#579472;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="858" width="790" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="response" value="Member One response → Flume → TPA&lt;br&gt;Interpret status and per-entry results" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F2F4F6;strokeColor=#8B97A3;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=22;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="70" y="980" width="790" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Nected Rules Engine&lt;br&gt;Intended individual / family&lt;br&gt;eligibility processing;&lt;br&gt;not found in reviewed main" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF5E8;strokeColor=#C47B32;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="970" y="474" width="410" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="accum" value="Accumulator API&lt;br&gt;Post-write notification reported&lt;br&gt;on unmerged branch;&lt;br&gt;not reviewed main behavior" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF5E8;strokeColor=#C47B32;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="970" y="838" width="410" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="intake-api" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="intake" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-validate" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="api" target="validate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="validate-identity" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="validate" target="identity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="identity-plan" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="identity" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-prepare" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="plan" target="prepare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare-proxy" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="prepare" target="proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy-write" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="proxy" target="write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="write-response" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="write" target="response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="plan-rules" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.00000;entryY=0.50000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="plan" target="rules">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="write-accum" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.00000;entryY=0.49231;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="write" target="accum">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

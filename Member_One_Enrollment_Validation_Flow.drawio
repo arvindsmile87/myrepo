@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="validation-flow" name="Enrollment Validation Flow">
+    <mxGraphModel dx="1300" dy="955" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="955" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="request" value="POST /fhir/member&lt;br&gt;Collection Bundle + tenant context" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="26" width="670" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="Request / routing gate&lt;br&gt;Content type and Bundle structure" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="138" width="670" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="FHIR Validation Service&lt;br&gt;Validate Coupe API profiles" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F1FC;strokeColor=#4276AA;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="250" width="670" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" value="Enrollment processing&lt;br&gt;Validate fields, resolve identities and references;&lt;br&gt;lookup plan and evaluate dates" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="375" width="670" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare" value="Prepare transaction Bundle&lt;br&gt;Resolved references + PERSIST profiles" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EEF4FA;strokeColor=#91A9C0;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="512" width="670" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" value="FHIR Proxy&lt;br&gt;Tenant and persist-profile gate;&lt;br&gt;PERSIST-level FHIR validation" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E8F1FC;strokeColor=#4276AA;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="629" width="670" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="write" value="FHIR Store write&lt;br&gt;Return processing result" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#E7F4EB;strokeColor=#579472;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="767" width="670" height="87" as="geometry" />
+        </mxCell>
+        <mxCell id="reject" value="Validation or processing failure&lt;br&gt;Return applicable issues / status;&lt;br&gt;no successful write for rejected input" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF0EB;strokeColor=#C97757;strokeWidth=2;fontColor=#203447;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="886" y="375" width="360" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="request-router" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="request" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-api" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="router" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="api-domain" value="Pass" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="api" target="domain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="domain-prepare" value="Pass" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="domain" target="prepare">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prepare-persist" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="prepare" target="persist">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="persist-write" value="Pass" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="persist" target="write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="router-reject" value="Fail" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B66449;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.49333;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="router" target="reject">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1066" y="175" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="api-reject" value="Fail" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B66449;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.21944;entryY=0.00000;" edge="1" parent="1" source="api" target="reject">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="294" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="domain-reject" value="Fail" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B66449;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.00000;entryY=0.43478;" edge="1" parent="1" source="domain" target="reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="persist-reject" value="Fail" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B66449;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.50000;entryY=1.00000;" edge="1" parent="1" source="persist" target="reject">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1066" y="679" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

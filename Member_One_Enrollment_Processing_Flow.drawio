@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="enrollment-current" name="Enrollment Processing Flow">
+    <mxGraphModel dx="1440" dy="1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1330" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a" value="Flume → Member One API&lt;br&gt;FHIR collection Bundle" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="188" y="22" width="388" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="API-profile validation&lt;br&gt;and enrollment dispatch" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="196" y="167" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="Resolve beneficiary and Patient identity&lt;br&gt;Source ID → canonical UUID → tenant FHIR ID" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="312" width="643" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="Locate existing Coverage; evaluate effective dates&lt;br&gt;Resolve InsurancePlan and network" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="21" y="457" width="721" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="Enrich resources and resolve references&lt;br&gt;Prepare PERSIST profiles + POST/PUT transaction" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="35" y="602" width="693" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="f" value="FHIR Proxy&lt;br&gt;PERSIST validation and tenant routing" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="108" y="747" width="548" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="g" value="AWS HealthLake&lt;br&gt;Read/write FHIR resources" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="184" y="892" width="394" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="h" value="FHIR Proxy: outcome aggregation&lt;br&gt;and FHIR-ID registration" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="137" y="1037" width="489" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="i" value="Member One: return outcome" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#E8F4EE;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="160" y="1182" width="443" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="id" value="Identity Manager&lt;br&gt;Identity registry" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="758" y="312" width="273" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="idx" value="DynamoDB&lt;br&gt;Plan mapping index" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#F4F6F8;strokeColor=#94A3B8;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="797" y="457" width="309" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="COB Rules Engine&lt;br&gt;Design intent" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFF5EB;strokeColor=#C47B32;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1161" y="457" width="282" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="acc" value="Accumulator API&lt;br&gt;Unmerged integration" style="rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#FFF5EB;strokeColor=#C47B32;strokeWidth=2.4;fontFamily=Arial;fontSize=26;fontColor=#1E293B;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="659" y="1182" width="340" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a-b" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a" target="b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-c" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b" target="c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-d" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-e" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d" target="e">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-f" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="e" target="f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f-g" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="f" target="g">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g-h" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g" target="h">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="h-i" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="h" target="i">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c-id" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;startArrow=block;startFill=1;startSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c" target="id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-idx" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;startArrow=block;startFill=1;startSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d" target="idx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d-rules" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=7 6;exitX=0.973;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d" target="rules">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="722" y="429" />
+              <mxPoint x="1302" y="429" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="i-acc" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.5;endArrow=block;endFill=1;endSize=11;dashed=1;dashPattern=7 6;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="i" target="acc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

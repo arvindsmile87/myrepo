@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="cob-treatment" name="COB Treatment Decision Flow">
+    <mxGraphModel dx="1380" dy="1025" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1380" pageHeight="1025" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a" value="Validated enrollment; resolve identity&lt;br&gt;and retrieve current Coverage" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#EFF6FC;strokeColor=#94A3B8;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="435" y="28" width="510" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="Active Coverage found?" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F6FA;strokeColor=#64748B;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="480" y="144" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="none" value="No existing Coverage&lt;br&gt;Continue new enrollment" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F4EE;strokeColor=#6E9A81;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="151" width="335" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="count" value="Exactly one active Coverage?" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F6FA;strokeColor=#64748B;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="480" y="280" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="multiple" value="Multiple active Coverage records&lt;br&gt;Treatment not specified" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F4F6;strokeColor=#8793A0;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="995" y="282" width="345" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="id" value="Member ID matches?" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F6FA;strokeColor=#64748B;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="480" y="416" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="same" value="Same Member ID&lt;br&gt;Ignore for COB purposes" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F4EE;strokeColor=#6E9A81;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="423" width="335" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="COB Treatment decision table&lt;br&gt;Payer / TPA / employer scope&lt;br&gt;Documented rule-engine design" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#FFF5EB;strokeColor=#C47B32;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="450" y="552" width="480" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="action" value="Configured cobTreatment?" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F6FA;strokeColor=#64748B;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="480" y="711" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="error" value="ERROR&lt;br&gt;Return issue to TPA via&lt;br&gt;OperationOutcome" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F4EE;strokeColor=#6E9A81;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="60" y="865" width="420" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="term" value="TERM&lt;br&gt;End existing Coverage;&lt;br&gt;create new Coverage" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#E8F4EE;strokeColor=#6E9A81;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="880" y="865" width="420" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="unspecified" value="No configured treatment&lt;br&gt;Default not specified" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fillColor=#F2F4F6;strokeColor=#8793A0;strokeWidth=2.2;fontColor=#203447;fontFamily=Arial;fontSize=20;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="500" y="865" width="360" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="a-b" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="a" target="b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-none" value="No" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.00000;exitY=0.50000;entryX=1.00000;entryY=0.50000;" edge="1" parent="1" source="b" target="none">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b-count" value="Yes" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="b" target="count">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="count-multiple" value="No" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=1.00000;exitY=0.50000;entryX=0.00000;entryY=0.50000;" edge="1" parent="1" source="count" target="multiple">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="count-id" value="Yes" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;" edge="1" parent="1" source="count" target="id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="id-same" value="Yes" style="edgeStyle=none;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.00000;exitY=0.50000;entryX=1.00000;entryY=0.50000;" edge="1" parent="1" source="id" target="same">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="id-policy" value="No" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="id" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="policy-action" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.50000;entryY=0.00000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="policy" target="action">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="action-error" value="ERROR" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.17857;exitY=1.00000;entryX=0.50000;entryY=0.00000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="action" target="error">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="555" y="831" />
+              <mxPoint x="270" y="831" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action-term" value="TERM" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.82143;exitY=1.00000;entryX=0.50000;entryY=0.00000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="action" target="term">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="825" y="831" />
+              <mxPoint x="1090" y="831" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="action-unspecified" value="Unspecified" style="edgeStyle=none;rounded=0;html=1;strokeColor=#C47B32;strokeWidth=2.4;endArrow=block;endFill=1;endSize=10;fontSize=18;fontColor=#34495E;labelBackgroundColor=#FFFFFF;exitX=0.50000;exitY=1.00000;entryX=0.52778;entryY=0.00000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="action" target="unspecified">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
