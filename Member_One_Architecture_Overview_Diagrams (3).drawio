@@ -1,0 +1,402 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.0">
+  <diagram id="memberone-logical-architecture" name="01 Member One Logical Architecture">
+    <mxGraphModel dx="1400" dy="930" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="930" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Member One Logical Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=28;fontColor=#172B4D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="17" width="1320" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Reported 17 December 2026 source-review baseline • logical component relationships, not deployment verification" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=15;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="51" width="1320" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="external" value="&lt;b&gt;External callers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Flume / Admin Console / Claims / authorised clients&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#223348;fillColor=#F4F6F8;strokeColor=#96A4B2;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="78" width="360" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="kong" value="&lt;b&gt;Kong API Management&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Auth0 authentication / Tenant-ID access&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#E9F1FA;strokeColor=#6288AE;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="185" width="360" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" value="&lt;b&gt;AWS Application Load Balancer&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#E9F1FA;strokeColor=#6288AE;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="284" width="360" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="member" value="&lt;b&gt;Member One FHIR API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;ECS / Fargate • orchestration&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#2D6397;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="372" width="360" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" value="&lt;b&gt;FHIR Proxy&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant routing / PERSIST gate&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#2D6397;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="628" width="360" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="healthlake" value="&lt;b&gt;FHIR Store — AWS HealthLake&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant-specific datastore (baseline)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#214E3A;fillColor=#E7F3ED;strokeColor=#5F9277;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="520" y="762" width="360" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="nected" value="&lt;b&gt;Nected Rules Engine&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Design intent — not confirmed&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#754B1D;fillColor=#FFF4E5;strokeColor=#B98134;strokeWidth=2;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="65" y="185" width="330" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="&lt;b&gt;Plan enrollment lookup&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;DynamoDB plan index (baseline)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#214E3A;fillColor=#E7F3ED;strokeColor=#5F9277;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="372" width="330" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="validator" value="&lt;b&gt;FHIR IG Validation Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;HAPI FHIR / Coupe R4 IG&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#E9F1FA;strokeColor=#6288AE;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="520" width="330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" value="&lt;b&gt;Identity Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;DynamoDB registry (baseline)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#214E3A;fillColor=#E7F3ED;strokeColor=#5F9277;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="520" width="330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ssm" value="&lt;b&gt;AWS SSM Parameter Store&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant routing configuration&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#173A5B;fillColor=#E9F1FA;strokeColor=#6288AE;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="643" width="330" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="accumulator" value="&lt;b&gt;Accumulator API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Unmerged integration in review&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=19;fontColor=#754B1D;fillColor=#FFF4E5;strokeColor=#B98134;strokeWidth=2;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="372" width="330" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" edge="1" parent="1" source="external" target="kong">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" edge="1" parent="1" source="kong" target="alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" edge="1" parent="1" source="alb" target="member">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" edge="1" parent="1" source="member" target="proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" edge="1" parent="1" source="proxy" target="healthlake">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.000000;exitY=0.304878;entryX=1.000000;entryY=0.304878;" edge="1" parent="1" source="member" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.000000;exitY=0.743902;entryX=1.000000;entryY=0.285714;" edge="1" parent="1" source="member" target="validator">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="458" y="433" />
+              <mxPoint x="458" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.000000;exitY=0.292683;entryX=1.000000;entryY=0.714286;" edge="1" parent="1" source="proxy" target="validator">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="458" y="652" />
+              <mxPoint x="458" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=1.000000;exitY=0.743902;entryX=0.000000;entryY=0.285714;" edge="1" parent="1" source="member" target="identity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="942" y="433" />
+              <mxPoint x="942" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=1.000000;exitY=0.292683;entryX=0.000000;entryY=0.714286;" edge="1" parent="1" source="proxy" target="identity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="942" y="652" />
+              <mxPoint x="942" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#607B92;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.000000;exitY=0.655172;entryX=1.000000;entryY=0.646341;" edge="1" parent="1" source="ssm" target="proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B98134;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=1.000000;exitY=0.304878;entryX=0.000000;entryY=0.304878;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="member" target="accumulator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B98134;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;fontFamily=Arial;fontSize=14;fontColor=#243A50;labelBackgroundColor=#FFFFFF;exitX=0.000000;exitY=0.500000;entryX=1.000000;entryY=0.500000;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="kong" target="nected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label_req" value="FHIR requests" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=14;fontColor=#526A7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="715" y="147" width="180" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="label_write" value="FHIR read / write" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=15;fontColor=#526A7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="715" y="525" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="label_tenant" value="Tenant access" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=14;fontColor=#526A7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="715" y="720" width="180" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="legend1" value="Solid: documented / reported baseline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=14;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="843" width="510" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="legend2" value="Dashed amber: design intent or unmerged integration" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=14;fontColor=#996A2C;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="590" y="843" width="770" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="migration" value="&lt;b&gt;Storage evolution:&lt;/b&gt; Aurora PostgreSQL is the target direction for the operational FHIR and identity stores. Confirm the plan-index replacement and final migration architecture before relabelling the baseline." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=9;fontFamily=Arial;fontSize=14;fontColor=#44566A;fillColor=#F4F6F8;strokeColor=#D6E0E8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="874" width="1320" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="business-workflow" name="02 Business Workflow">
+    <mxGraphModel dx="1200" dy="955" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="955" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Member FHIR API — Business Workflow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#172B4D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="13" width="1120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Client Setup, Plan Publishing and Member Enrollment" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="1120" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="onboarding" value="&lt;b&gt;Client onboarding&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Admin Console / source configuration&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#263B4D;fillColor=#F4F6F8;strokeColor=#9AA8B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="86" width="470" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="setup" value="&lt;b&gt;1. Client Setup&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Configure employer, TPA, payer and relationships&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="179" width="470" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="plan" value="&lt;b&gt;2. Configure and publish InsurancePlan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Group, division and applicable plan period&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="282" width="470" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="avail" value="&lt;b&gt;Client and plan information available?&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Business prerequisite for enrollment&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#674A1F;fillColor=#FFF3D9;strokeColor=#B98A38;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="385" width="470" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="fix" value="&lt;b&gt;Resolve missing setup&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Correct configuration and publish&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#813B30;fillColor=#FBE9E5;strokeColor=#C87465;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="890" y="397" width="280" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="source" value="&lt;b&gt;Enrollment source&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Member and coverage information&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#263B4D;fillColor=#F4F6F8;strokeColor=#9AA8B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="521" width="280" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="enroll" value="&lt;b&gt;3. Member Enrollment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Validate information and resolve member identity&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="521" width="470" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cover" value="&lt;b&gt;4. Associate applicable plan&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Create or update coverage for the relevant period&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="626" width="470" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="exception" value="&lt;b&gt;Enrollment exception&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Correct data and resubmit as appropriate&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#813B30;fillColor=#FBE9E5;strokeColor=#C87465;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="890" y="626" width="280" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="validated" value="&lt;b&gt;Validated client, plan, member and coverage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Ready for authorised downstream use&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#244D3B;fillColor=#E5F1E9;strokeColor=#629677;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="733" width="470" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="consumers" value="&lt;b&gt;Downstream business consumers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Eligibility / Member Portal / Accumulators / Claims&lt;br&gt;Subject to confirmed integrations&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=18;fontColor=#244D3B;fillColor=#E5F1E9;strokeColor=#629677;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="365" y="830" width="470" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="onboarding" target="setup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="setup" target="plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="plan" target="avail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B85E50;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=1.000000;exitY=0.500000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="avail" target="fix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label3" value="No" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B85E50;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="804" y="408" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="avail" target="enroll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label4" value="Yes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#657A90;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="565" y="488" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=1.000000;exitY=0.500000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="source" target="enroll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="enroll" target="cover">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B85E50;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=1.000000;exitY=0.493333;entryX=0.000000;entryY=0.493333;" value="" edge="1" parent="1" source="cover" target="exception">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label7" value="Fail" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B85E50;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="804" y="638" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="cover" target="validated">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label8" value="Success" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#657A90;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="578" y="705" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="validated" target="consumers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="Logical business overview. Downstream integration status is subject to confirmation." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="920" width="1120" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="technical-workflow" name="03 Technical Workflow">
+    <mxGraphModel dx="1400" dy="1378" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1378" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Member FHIR API — Technical Workflow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=27;fontColor=#172B4D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="13" width="1320" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Client Setup and Enrollment write processing | Reported 17 December 2026 source-review baseline" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=15;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="1320" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="caller" value="&lt;b&gt;Admin Console / Flume / authorised caller&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;FHIR R4 collection Bundle&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#263B4D;fillColor=#F4F6F8;strokeColor=#9AA8B4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="75" width="420" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b&gt;Kong API Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Authentication and tenant context&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#E6F0FA;strokeColor=#6389AF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="149" width="420" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="request" value="&lt;b&gt;POST /fhir/member&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant-ID header and request context&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#E6F0FA;strokeColor=#6389AF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="223" width="420" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="gate" value="&lt;b&gt;Pre-processing and API validation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Content type / collection Bundle / Coupe API profiles&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="302" width="420" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="error" value="&lt;b&gt;Reject invalid request&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Return applicable validation / error outcome&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#813B30;fillColor=#FBE9E5;strokeColor=#C87465;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="300" width="330" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="&lt;b&gt;FHIR Router&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Bundle.meta.tag processing code&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#674A1F;fillColor=#FFF3D9;strokeColor=#B98A38;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="397" width="420" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Client Setup / client-setup&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Organization, OrganizationAffiliation, InsurancePlan&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="485" width="440" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="enroll" value="&lt;b&gt;Enrollment / enrollment&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Patient and Coverage&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="895" y="485" width="440" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="clientid" value="&lt;b&gt;Client Setup identity resolution&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Resolve canonical IDs, create/update decisions&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#49365F;fillColor=#ECE8F4;strokeColor=#8B78AB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="577" width="440" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="id" value="&lt;b&gt;Identity Manager&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Canonical / tenant-specific identifier registry&lt;br&gt;DynamoDB baseline&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#49365F;fillColor=#ECE8F4;strokeColor=#8B78AB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="545" y="577" width="310" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollid" value="&lt;b&gt;Enrollment identity resolution&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Match Patient; resolve or register identifiers&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#49365F;fillColor=#ECE8F4;strokeColor=#8B78AB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="895" y="577" width="440" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="clientprep" value="&lt;b&gt;Client Setup resource preparation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Order organisations, resolve references,&lt;br&gt;validate and deduplicate affiliations&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#E6F0FA;strokeColor=#6389AF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="680" width="440" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="lookup" value="&lt;b&gt;InsurancePlan lookup&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant / group / subgroup / effective start&lt;br&gt;DynamoDB plan index (baseline)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#674A1F;fillColor=#FFF3D9;strokeColor=#B98A38;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="895" y="680" width="440" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="coverage" value="&lt;b&gt;Coverage processing &amp; reference validation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Apply lifecycle rules; associate applicable plan&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#E6F0FA;strokeColor=#6389AF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="895" y="782" width="440" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" value="&lt;b&gt;Persistence preparation&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Apply PERSIST profiles; prepare transaction Bundle&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="883" width="420" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="proxy" value="&lt;b&gt;FHIR Proxy Service&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant / identity-method checks; PERSIST validation&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#173A5B;fillColor=#D9E8F7;strokeColor=#3972A3;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="980" width="420" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="store" value="&lt;b&gt;FHIR Store — AWS HealthLake&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Tenant-specific persistence (baseline)&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#244D3B;fillColor=#E5F1E9;strokeColor=#629677;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1076" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="index" value="&lt;b&gt;Client Setup mapping index&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Update when applicable after successful publishing&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#49365F;fillColor=#ECE8F4;strokeColor=#8B78AB;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="1156" width="365" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="&lt;b&gt;Process persistence outcome&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Proxy registers successful FHIR IDs;&lt;br&gt;Member One receives status and entry outcomes&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#244D3B;fillColor=#E5F1E9;strokeColor=#629677;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1163" width="420" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="response" value="&lt;b&gt;Return response to caller&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Actual status and resource entry outcomes&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=5;fontFamily=Arial;fontSize=17;fontColor=#244D3B;fillColor=#E5F1E9;strokeColor=#629677;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="490" y="1264" width="420" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="caller" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="gateway" target="request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="request" target="gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;html=1;strokeColor=#B85E50;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=1.000000;exitY=0.500000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="gate" target="error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label3" value="Invalid" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#B85E50;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="911" y="312" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="gate" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-label4" value="Valid" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#657A90;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="666" y="373" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.250000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="router" target="client">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="468" />
+              <mxPoint x="285" y="468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label5" value="client-setup" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#657A90;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="367" y="449" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.750000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="router" target="enroll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="468" />
+              <mxPoint x="1115" y="468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-label6" value="enrollment" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#657A90;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="924" y="449" width="110" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="client" target="clientid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="enroll" target="enrollid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=1.000000;exitY=0.500000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="clientid" target="id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=block;startFill=1;startSize=8;exitX=0.000000;exitY=0.500000;entryX=1.000000;entryY=0.500000;" value="" edge="1" parent="1" source="enrollid" target="id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="clientid" target="clientprep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="enrollid" target="lookup">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="lookup" target="coverage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="clientprep" target="persist">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="918" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=1.000000;entryY=0.500000;" value="" edge="1" parent="1" source="coverage" target="persist">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1115" y="918" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="persist" target="proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="proxy" target="store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="store" target="result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.000000;exitY=0.463768;entryX=1.000000;entryY=0.549296;" value="" edge="1" parent="1" source="result" target="index">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.500000;entryY=0.000000;" value="" edge="1" parent="1" source="result" target="response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" style="edgeStyle=none;rounded=0;html=1;strokeColor=#657A90;strokeWidth=2.2;endArrow=block;endFill=1;endSize=8;startArrow=none;startFill=1;startSize=8;exitX=0.500000;exitY=1.000000;entryX=0.000000;entryY=0.500000;" value="" edge="1" parent="1" source="index" target="response">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="247.5" y="1292" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notes" value="Domain and persistence failures return the applicable error / entry outcomes. GET requests follow the shared FHIR Proxy read path in the Logical Architecture." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1329" width="1320" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="baseline" value="Storage labels describe the reported HealthLake/DynamoDB baseline. Aurora PostgreSQL is the target direction; confirm before updating the baseline." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=14;fontColor=#566C7D;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1352" width="1320" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
